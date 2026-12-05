@@ -151,7 +151,15 @@
 
 两个下拉框，分别对应 §4.4 的 `source_encoding` 与 `target_encoding`：
 
-- 预置常用项（`cp932` / `gbk` / `big5` / `cp949` / `utf-8`），允许手输任意 Python codec 名。
+- 预置常用项按编码族分组，并显示 Python codec 名及已核实的常见别名：
+  - 日文：CP932（`cp932`，别名 `mskanji`）、Shift_JIS（`shift_jis`，别名 `shiftjis` / `sjis`）、EUC-JP（`euc_jp`）、ISO-2022-JP（`iso2022_jp`）、Shift_JIS-2004（`shift_jis_2004`）、Shift_JISX0213（`shift_jisx0213`）。
+  - 简体中文：GBK（`gbk`，别名 `cp936`）、GB2312（`gb2312`）、GB18030（`gb18030`）。
+  - 繁体中文：Big5（`big5`）、CP950（`cp950`）、Big5-HKSCS（`big5hkscs`）。
+  - 韩文：CP949（`cp949`，别名 `uhc`）、EUC-KR（`euc_kr`）、Johab（`johab`）。
+  - Unicode：UTF-8（`utf-8`）、UTF-8 with BOM（`utf-8-sig`）、UTF-16（`utf-16`，带 BOM）、UTF-16 LE/BE、UTF-32（`utf-32`，带 BOM）、UTF-32 LE/BE。
+  - 西文：ASCII（`ascii`）、ISO-8859-1（`iso8859-1`，别名 `latin1`）、Windows-1250/1251/1252（`cp1250` / `cp1251` / `cp1252`）。
+  允许手输任意 Python codec 名，列表按目标 Python 运行时的 `codecs.lookup()` 结果验证；不支持或拼写错误的名称须明确报错。
+- 同一 `codecs.lookup()` 规范名下的名称才按别名归并，例如 `gbk` / `cp936`；`cp932` 与 `shift_jis` 是不同 codec，须保留为独立选项。UTF-16/32 的 BOM 与显式 LE/BE 也须分开显示，不能当成别名。
 - 默认取方言声明；图中cp932/gbk为示例。缺少方言默认时确认真实编码，不通用猜CP932。
 - 选定后写入 `asm.txt` 头部与双行文本文件头，回封时自动复用，**使用者不需要选第二次**。
 - 译文编码选错的典型后果是回封时大量字符不可表示。此时报「译文编码 `X` 无法表示第 N 条中的

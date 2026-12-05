@@ -980,6 +980,13 @@
           "reason": "补齐缓存前提，保留优化目标。"
         },
         {
+          "start_line": 1726,
+          "end_line": 1726,
+          "before": "- 预置常用项（`cp932` / `gbk` / `big5` / `cp949` / `utf-8`），允许手输任意 Python codec 名。\n",
+          "after": "- 预置常用项按编码族分组，并显示 Python codec 名及已核实的常见别名：\n  - 日文：CP932（`cp932`，别名 `mskanji`）、Shift_JIS（`shift_jis`，别名 `shiftjis` / `sjis`）、EUC-JP（`euc_jp`）、ISO-2022-JP（`iso2022_jp`）、Shift_JIS-2004（`shift_jis_2004`）、Shift_JISX0213（`shift_jisx0213`）。\n  - 简体中文：GBK（`gbk`，别名 `cp936`）、GB2312（`gb2312`）、GB18030（`gb18030`）。\n  - 繁体中文：Big5（`big5`）、CP950（`cp950`）、Big5-HKSCS（`big5hkscs`）。\n  - 韩文：CP949（`cp949`，别名 `uhc`）、EUC-KR（`euc_kr`）、Johab（`johab`）。\n  - Unicode：UTF-8（`utf-8`）、UTF-8 with BOM（`utf-8-sig`）、UTF-16（`utf-16`，带 BOM）、UTF-16 LE/BE、UTF-32（`utf-32`，带 BOM）、UTF-32 LE/BE。\n  - 西文：ASCII（`ascii`）、ISO-8859-1（`iso8859-1`，别名 `latin1`）、Windows-1250/1251/1252（`cp1250` / `cp1251` / `cp1252`）。\n  允许手输任意 Python codec 名，列表按目标 Python 运行时的 `codecs.lookup()` 结果验证；不支持或拼写错误的名称须明确报错。\n- 同一 `codecs.lookup()` 规范名下的名称才按别名归并，例如 `gbk` / `cp936`；`cp932` 与 `shift_jis` 是不同 codec，须保留为独立选项。UTF-16/32 的 BOM 与显式 LE/BE 也须分开显示，不能当成别名。\n",
+          "reason": "扩展常用编码预置并按运行时规范名区分别名、不同代码页及BOM/字节序变体。"
+        },
+        {
           "start_line": 1727,
           "end_line": 1727,
           "before": "- 默认值取方言声明（`opcodelist.py`），缺省为 `cp932`。\n",
@@ -1008,7 +1015,7 @@
           "reason": "不删变长用例，只纠正无条件成功与文件大小判据。"
         }
       ],
-      "result_sha256": "511a0c9dcf23ffd40e069bcc5ee6f83e749137dcbb0e4f5d32f417bf4fc185c6",
+      "result_sha256": "a10e384d0555a2bfa53a6dc634ea940170c15bc781a5e3249d675c393dd00eb7",
       "blocks": [
         {
           "ordinal": 1,
